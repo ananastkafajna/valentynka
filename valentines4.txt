@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УРААА дякую сонечко!</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Gif -->
+        <img src="assets/images/cat-kiss.gif" id="cat-kiss-gif" alt="a cute picture of cat"/>
+        <!-- Question -->
+        <h1 id="message">
+            УРААА дякую сонечко! ⸜(｡˃ ᵕ ˂ )⸝♡
+        </h1>
+    </div>
+</body>
+</html>

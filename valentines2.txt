@@ -1,0 +1,61 @@
+let ніClicks = 1;
+const maxНіClicks = 4;
+const minНіScale = 0.65;
+let ніScale = 1;
+let такScale = 1; // This now tracks the scaling factor directly
+const gifElement = document.getElementById("pink-hello-kitty-gif");
+const ніButton = document.getElementById("ні-btn");
+const такButton = document.getElementById("так-btn");
+const buttonContainer = document.querySelector(".btn-container");
+const такButtonStyle = window.getComputedStyle(такButton);
+const maxТакWidth = parseFloat(такButtonStyle.maxWidth);
+
+// array of gifs - in order
+const gifs = ["assets/images/sillycat.gif", "assets/images/goofy-emoji-emoji-tooth.gif", "assets/images/crying-cat.gif", "assets/images/sad-face.gif"];
+// array of messages
+const buttonMessages = ["Ти шо дурний?", "Ну блііііннн", "Сонечко НУ БУДЬЛАСКА", "Отакий ти,да?"];
+
+// ні button clicked
+ніButton.addEventListener("click", () => {
+    if (ніClicks < maxНіClicks) {
+        // change image
+        gifElement.src = gifs[ніClicks];
+    }
+
+    // change ні button text
+    ніButton.textContent = buttonMessages[ніClicks % maxНіClicks];
+
+    // Adjust button width to fit text
+    ніButton.style.width = 'auto';
+    ніButton.style.width = `${ніButton.scrollWidth}px`;
+
+    // decrease the size of the ні button
+    if (ніScale > minНіScale) {
+        ніScale -= 0.1;
+        ніButton.style.transform = `scale(${ніScale})`;
+    }
+
+    // Calculate the scaled width of the такButton
+    const baseWidth = parseFloat(такButtonStyle.width);
+    const scaledWidth = baseWidth * такScale; // Reflects the actual visual size of the button
+
+    console.log(`Scaled Width: ${scaledWidth}, Max Width: ${maxТакWidth}`);
+
+    // Check if the scaled width is less than the max width
+    if (scaledWidth < maxТакWidth) {
+        такScale += 0.5; // Increment scale by a smaller step
+        такButton.style.transform = `scale(${такScale})`;
+
+        // Get the current gap scale factor from CSS
+        const rootStyles = getComputedStyle(document.documentElement);
+        const gapScaleFactor = parseFloat(rootStyles.getPropertyValue("--gap-scale-factor")) || 250;
+
+        // Adjust the gap dynamically
+        const currentGap = parseFloat(buttonContainer.style.gap) || 20;
+        const newGap = Math.sqrt(currentGap * gapScaleFactor); // Scale based on the factor
+        buttonContainer.style.gap = `${newGap}px`;
+    }
+
+    // increment the number of clicks
+    ніClicks++;
+});

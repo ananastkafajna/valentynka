@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ти будеш моєю валентинкою?</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Gif -->
+        <img src="assets/images/pink-hello-kitty.gif" id="pink-hello-kitty-gif" alt="a cute picture of hello kitty"/>
+        <!-- Question -->
+        <h1 id="message">
+        Ти будеш моєю валентинкою? (˶ᵔ ᵕ ᵔ˶)
+        </h1>
+    </div>
+        <!-- Buttons -->
+        <div class="btn-container">
+            <button id="так-btn"  onclick="window.location.href='так.html'">Так</button>
+            <button id="ні-btn">Ні</button>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>
