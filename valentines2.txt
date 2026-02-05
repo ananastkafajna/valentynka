@@ -1,3 +1,4 @@
+// script.js
 let ніClicks = 1;
 const maxНіClicks = 4;
 const minНіScale = 0.65;
